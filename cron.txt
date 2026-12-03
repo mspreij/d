@@ -9,7 +9,7 @@
 
 cron runs as its user, but in a very limited environment. You can set some vars at the top:
 SHELL=/usr/bin/bash   \e[36m# instead of the usual sh\e[m
-PATH=yourstuff:$PATH  \e[36m# if $PATH is available, see below\e[m
+PATH=/home/user/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:  \e[36m# using $PATH here Does Not Work
 MAILTO=output@gets.sent.here
 
 $HOME should be available, and works better than ~
