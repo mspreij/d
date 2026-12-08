@@ -1,3 +1,7 @@
+# Installation:
+Run the script from https://getcomposer.org/ (yes it's a security liability, I know). This way self-update works, it'll be newer
+  than whatever Ubuntu has in its repos, and you get less noise in composer.lock from eg API versions from different composers.
+
 Composer has a \e[32mjson\e[0m file which tells it what we *want*.
 It uses that to generate a \e[32mlock\e[0m file to tell the world what it has decided to install (based on the json file) in /vendor.
 Both files go in git: the json is obvious, and the lock file tells other developers what they should be using to get the same result,
