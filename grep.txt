@@ -4,7 +4,8 @@
 -i       case-insensitive
 -v       negate matches (invert result)
 -e       use for each pattern if you have more than one to match or negate (it ORs)
--E       extended regex.
+-E       extended regex (more regex than the regular regex)
+-F       fixed string - no regex at all
 -P       Perl compatible regex
 -s       surpress that warning about directories (and other unreadable files)
 -r       recurse into subdirectories
