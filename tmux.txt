@@ -63,14 +63,15 @@ set -g mouse on
 # remap prefix from 'C-b' to 'C-a' or, like, `
 unbind C-b
 set-option -g prefix `
-bind-key ` send-prefix
 set -g mouse on
+bind-key ` send-prefix
 
 # split panes using | and S
 bind | split-window -h
 bind S split-window -v
 unbind '"'
 unbind %
+unbind Space
 
 # switch panes using Alt-arrow without prefix
 bind -n M-Left select-pane -L
@@ -78,10 +79,15 @@ bind -n M-Right select-pane -R
 bind -n M-Up select-pane -U
 bind -n M-Down select-pane -D
 
-# chatgpt says to use these for truecolor and you know what it works I'm keeping it
+# allow holding down alt/ctrl-arrow keys
+set -g repeat-time 580
+
+# stop f#!cking up my layout!
+# unbind Space
+
+# hopefully more colors? maybe?
 set -g default-terminal "tmux-256color"
-set -ga terminal-overrides ",xterm-256color:Tc"
+set -ga terminal-features ',xterm-256color:RBG:hyperlinks'
 
 # highlight the currently active window in the status bar
-set-window-option -g window-status-current-style bg=#ff6600,fg=white
-# ============================
+set-window-option -g window-status-current-style bg=#333333,fg=#80ff80
