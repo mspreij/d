@@ -36,6 +36,7 @@ Alt-#/n  toggle line numbers on the left (Alt-Shift-3 or Alt-n)
 Alt-o    toggle tab -> spaces ('set tabsize 4' or so in .nanorc)
 Alt-y    toggle syntax highlighting
 Alt-s    toggle wrapping long lines (or: Esc, s)
+Alt-i    toggle auto-indent
 
 # read different .nanorc:
 $ nano --rcfile blaa.nanorc
@@ -56,6 +57,6 @@ set tabstospaces
 set multibuffer
 set constantshow
 set zap
-set autoindent
+set autoindent    # Alt-i
 set trimblanks
 ###
