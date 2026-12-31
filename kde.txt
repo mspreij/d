@@ -1,3 +1,9 @@
-In KDE Konsole, Ctrl+S is bound to software flow control (XOFF), which freezes terminal
-output.
+# If meta-alt-up/left/down/right are not (all) working, try restarting this thing:
+systemctl --user restart plasma-kwin_x11.service
+
+
+
+In \e[9mKDE Konsole\e[m terminals and stuff, Ctrl+S is bound to software flow control (XOFF), which freezes terminal
+output. https://en.wikipedia.org/wiki/Software_flow_control
 \e[1mTo disable:\e[m Settings > Edit Current Profile, Advanced tab, uncheck \e[33m[Enable] flow control\e[m.
+Or just yanno hit Ctrl-Q when it happens.
