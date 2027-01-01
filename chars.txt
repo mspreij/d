@@ -1,6 +1,8 @@
 === CHARACTERS ===
 
-Press (don't hold) right-alt and then the chars in the 2 following columns:
+Press (don't hold) right-alt and then the chars in the 2 following columns.
+Many pairs can go in either order, but not all.
+
 °    o o   \e[36m# degrees\e[0m
 ©    o c
 ®    o r
