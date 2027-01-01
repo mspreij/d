@@ -1,19 +1,20 @@
 === CHARACTERS ===
 
-press (don't hold) right-alt and then the chars in the 2.. columns. Also this is not working in KDE or somesuch?
-°    o o  degrees
+Press (don't hold) right-alt and then the chars in the 2 following columns:
+°    o o   \e[36m# degrees\e[0m
 ©    o c
 ®    o r
 ™    t m
-éèë  '`" e (uiao etc)é
+éèë  '`" e \e[36m# (uiao etc)\e[0m
 ç    , c
 ñ    - n
 →    - >
 ←    < -
-↑    ^ |   # these two can go
-↓    | v   #  in either order
-€    c =   # Euro!
+↑    ^ |
+↓    | v
+€    c =   \e[36m# Euro!\e[0m
 ≈    ~ ~
+±    + -
 
 Unicode: ctrl-shift-u, <code>, enter. if the code is uppercase, enter seems less needed? And it also seems to yes, be case-sensitive.
          code:
