@@ -29,7 +29,7 @@ $ loginctl session-status \e[32;1m3\e[0m
 
 # CLASS \e[32;1muser\e[0m will probably be the GUI, confirm with
 $ loginctl show-session \e[32;1m3\e[0m -p Type
-# that should return \e[38;5;208mType=x11\e[36m or \e[38;5;208mType=Wayland\e[36m or something
+# that should return \e[38;5;208mType=x11\e[36m or \e[38;5;208mType=wayland\e[36m or something
 # \e[1mshow-session\e[0m returns key=value format properties, good for scripting
 
 # So, say you're stuck in a new WM and can't find out how to log out, so you run
