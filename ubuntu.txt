@@ -6,33 +6,52 @@ prompt=normal
 uname -r
 ls -l /boot/vmlinuz \e[36m# symlink points to what will be used\e[0m
 
-=== CHARACTERS ===
+# If meta-alt-up/left/down/right are not (all) working, try restarting this thing:
+systemctl --user restart plasma-kwin_x11.service
 
-press (don't hold) right-alt and then the chars in the 2.. columns. Also this is not working in KDE or somesuch?
-°    o o  degrees
-©    o c
-®    o r
-™    t m
-éèë  '`" e (uiao etc)é
-ç    , c
-ñ    - n
-→    - >
-←    < -
-↑    ^ |   # these two can go
-↓    | v   #  in either order
-€    c =   # Euro!
-≈    ~ ~
 
-Unicode: ctrl-shift-u, <code>, enter. if the code is uppercase, enter seems less needed? And it also seems to yes, be case-sensitive.
-         code:
-√/∛/∜    221A/B/C
-€        20AC
-ƒ        0192
-♠♡♢♣     2660,1,2,3
-♤♥♦♧     2664,5,6,7
-💙       1f499
-💚💛💜   1f49a,b,c
-❤️       2764 (heavy black heart) then fe0f "An invisible codepoint which specifies that the preceding character should be displayed with emoji presentation." Needs its own ctrl-shft-u.
-♠️♥️♦️♣️  2660/2665/2663/2666 fe0f (see above)
-💀       1f480
-🔥       1f525
+### Session stuffs
+
+# \e[38;5;201mloginctl\e[0m is a CLI tool for inspecting and managing user login sessions, users and
+#   "seats" (keyboard/mouse/screen hardware) through systemd-logind
+
+# open a new session because you're stuck. again.
+Ctrl-Alt-F3 (or F4, F5, ..?)
+
+# check what sessions there are
+$ loginctl list-sessions \e[36m# example output:\e[m
+  SESSION  UID USER    SEAT  LEADER CLASS   TTY  IDLE SINCE
+        \e[32;1m3\e[0m 1000 nomikos seat0 4087   \e[32;1muser\e[0m    tty2 no   -
+        4 1000 nomikos -     4136   manager -    no   -
+
+# get more info on a specific session:
+$ loginctl session-status \e[32;1m3\e[0m
+
+# CLASS \e[32;1muser\e[0m will probably be the GUI, confirm with
+$ loginctl show-session \e[32;1m3\e[0m -p Type
+# that should return \e[38;5;208mType=x11\e[36m or \e[38;5;208mType=Wayland\e[36m or something
+# \e[1mshow-session\e[0m returns key=value format properties, good for scripting
+
+# So, say you're stuck in a new WM and can't find out how to log out, so you run
+$ loginctl terminate-session "$XDG_SESSION_ID"
+# BUT it gets stuck on a screen showing just the background picture? Get you a new
+#   shell (Ctrl-Alt-F3) and see if the graphical session is listed:
+$ loginctl list-sessions
+
+# you can kill it with:
+$ loginctl terminate-session \e[32;1m3\e[0m
+
+# or if that fails, kill it harder:
+$ loginctl kill-session --signal=SIGKILL \e[32;1m3\e[0m
+
+# The Display Manager should then automatically return to the graphical login screen.
+
+# If the graphical login screen doesn't reappear, restart the display manager:
+sudo systemctl restart display-manager
+
+# Check which display manager is in use, and whether it's running:
+systemctl status display-manager
+
+# On KDE Plasma this is typically SDDM (Simple Desktop Display Manager).
+# Others are GDM (Gnome's) and LightDM.
+# display-manager.service is an alias for the configured display manager.
